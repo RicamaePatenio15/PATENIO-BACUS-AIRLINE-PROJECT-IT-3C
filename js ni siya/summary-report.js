@@ -1,8 +1,6 @@
-// Global variables
 let bookingData = {};
 let selectedFlight = null;
 
-// Show alert modal with custom message
 function showAlertModal(message, onClose = null) {
     const existingAlert = document.getElementById('alertModal');
     if (existingAlert) {
@@ -48,7 +46,16 @@ function showAlertModal(message, onClose = null) {
     alertModal.classList.add('show');
 }
 
-// Show booking summary modal
+function formatDate(dateString) {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', { 
+        weekday: 'short', 
+        year: 'numeric', 
+        month: 'short', 
+        day: 'numeric' 
+    });
+}
+
 function showSummaryModal(bookingData) {
     const existingSummary = document.getElementById('summaryModal');
     if (existingSummary) {
@@ -134,7 +141,6 @@ function showSummaryModal(bookingData) {
         }
         
         showAlertModal(`Booking confirmed for ${passengerNames}! You will receive a confirmation email at ${firstPassenger.email}. Thank you for choosing Aurea Air!`, function() {
-            // Reset forms
             const bookingForm = document.getElementById('bookingForm');
             const passengerForm = document.getElementById('passengerForm');
             if (bookingForm) bookingForm.reset();
@@ -142,7 +148,6 @@ function showSummaryModal(bookingData) {
             
             closeModal();
             
-            // Reset global variables
             bookingData = {};
             selectedFlight = null;
             currentPassengerIndex = 0;
