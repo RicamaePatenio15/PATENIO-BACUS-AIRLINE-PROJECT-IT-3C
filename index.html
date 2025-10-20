@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aurea Air | Where the Golden Era of Flight Has Arrived</title>
+  <link rel="stylesheet" href="./css ni siya/style.css">
+  <link rel="stylesheet" href="./css ni siya/fr.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>  
+  <section class="home">
+    <h1>Aurea Air <i class="fas fa-crown"></i></h1>
+    <p class="tagline">"Where the Golden Era of Flight Has Arrived"</p>
+    <button id="openBooking">
+      <i class="fas fa-plane"></i> Book now!
+    </button>
+  </section>
+  
+  <div id="bookingModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2><i class="fas fa-plane"></i> Book A Flight</h2>
+      <form id="bookingForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="from">From:</label>
+            <select id="from" required>
+              <option value="">Select Departure City</option>
+              <option>Manila</option>
+              <option>Cebu</option>
+              <option>Davao</option>
+              <option>Bacolod</option>
+              <option>Iloilo</option>
+              <option>Cagayan de Oro</option>
+              <option>Clark</option>
+              <option>Puerto Princesa</option>
+              <option>Tagbilaran</option>
+              <option>Zamboanga</option>
+              <option>Kalibo</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="to">To:</label>
+            <select id="to" required>
+              <option value="">Select Destination City</option>
+              <option>Manila</option>
+              <option>Cebu</option>
+              <option>Davao</option>
+              <option>Bacolod</option>
+              <option>Iloilo</option>
+              <option>Cagayan de Oro</option>
+              <option>Clark</option>
+              <option>Puerto Princesa</option>
+              <option>Tagbilaran</option>
+              <option>Zamboanga</option>
+              <option>Kalibo</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="flightType">Flight Type:</label>
+            <select id="flightType">
+              <option value="oneway">One Way</option>
+              <option value="roundtrip" selected>Round Trip</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="passengers">Passengers:</label>
+            <input type="number" id="passengers" min="1" value="1">
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="departDate">Depart Date:</label>
+            <input type="date" id="departDate" required>
+          </div>
+          <div class="form-group" id="returnDateGroup">
+            <label for="returnDate">Return Date:</label>
+            <input type="date" id="returnDate" required>
+          </div>
+        </div>
+        
+        <button type="submit">
+          <i class="fas fa-search"></i> Search Flights
+        </button>
+      </form>
+    </div>
+  </div>
+  
+  <div id="passengerModal" class="modal">
+    <div class="modal-content">
+      <span id="closePassengerModal" class="close">&times;</span>
+      <h2><i class="fas fa-user"></i> Passenger Information</h2>
+      <form id="passengerForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name:</label>
+            <input type="text" id="firstName" required>
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name:</label>
+            <input type="text" id="lastName" required>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" required>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob" required>
+          </div>
+          <div class="form-group">
+            <label for="gender">Gender:</label>
+            <select id="gender" required>
+              <option value="">Select Gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+        
+        <button type="submit">Next Passenger</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="./js ni siya/summary-report.js"></script>
+  <script src="./js ni siya/booking.js"></script>
+  <script src="./js ni siya/flight.js"></script>
+  <script src="./js ni siya/passenger.js"></script>
+</body>
+</html>
